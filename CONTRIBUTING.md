@@ -4,7 +4,7 @@ Thank you for considering a contribution! Here's how to get started.
 
 ## Development Setup
 
-1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+1. Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 2. Clone the repo and build:
 
    ```powershell

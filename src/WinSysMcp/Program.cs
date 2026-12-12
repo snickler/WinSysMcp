@@ -4,6 +4,9 @@ using Microsoft.Extensions.Logging;
 using ModelContextProtocol.Server;
 using System.Reflection;
 using System.Text.Json;
+#if WINDOWS_APIS && !AOT_SAFE
+using System.Text.Json.Serialization.Metadata;
+#endif
 using WinSysMcp.Serialization;
 using WinSysMcp.Tools;
 
@@ -22,6 +25,13 @@ if (Assembly.GetEntryAssembly() == Assembly.GetExecutingAssembly())
 
     var toolJsonOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web);
     toolJsonOptions.TypeInfoResolverChain.Insert(0, WinSysMcpToolJsonContext.Default);
+#if WINDOWS_APIS && !AOT_SAFE
+    // WMI tools return anonymous types the source-generated context cannot describe,
+    // so JIT builds fall back to reflection-based metadata for them.
+#pragma warning disable IL2026, IL3050
+    toolJsonOptions.TypeInfoResolverChain.Add(new DefaultJsonTypeInfoResolver());
+#pragma warning restore IL2026, IL3050
+#endif
 
     var mcp = builder.Services
         .AddMcpServer()

@@ -2,7 +2,7 @@
 
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that exposes common system diagnostics and management tools to AI agents and MCP clients.
 
-Built with .NET 10 and the official [`ModelContextProtocol`](https://github.com/modelcontextprotocol/csharp-sdk) SDK. Supports both standard JIT and **Native AOT** compilation for fast startup and low memory overhead on **Windows and Linux**.
+Built with .NET 11 and the official [`ModelContextProtocol`](https://github.com/modelcontextprotocol/csharp-sdk) SDK. Supports both standard JIT and **Native AOT** compilation for fast startup and low memory overhead on **Windows and Linux**.
 
 ---
 
@@ -29,7 +29,7 @@ See [`docs/TOOLS.md`](docs/TOOLS.md) for the complete annotated tool catalog, or
 ## Requirements
 
 - Windows 10/11 / Windows Server 2019+, **or** a modern Linux distro with the usual userspace tools (`systemctl`, `journalctl`, `ip`, …)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (for building from source)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) (for building from source)
 - Some tools require elevated privileges (Event Logs / journal, service control, firewall, shutdown)
 
 ---
