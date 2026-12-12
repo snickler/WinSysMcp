@@ -5,7 +5,7 @@ This project is a Model Context Protocol (MCP) server designed to expose Windows
 ## Project Overview
 - **Goal**: Provide an interface for AI agents to query and analyze Windows system health and logs.
 - **Target OS**: Windows. All tools are expected to run on Windows and interact with Windows APIs.
-- **Tech Stack**: .NET 10 (C#), using the official `ModelContextProtocol` SDK.
+- **Tech Stack**: .NET 11 (C#), using the official `ModelContextProtocol` SDK.
 
 ## Architecture & Patterns
 - **MCP Compliance**: The server must strictly adhere to the Model Context Protocol specification for tools and resources.
@@ -29,7 +29,7 @@ This project is a Model Context Protocol (MCP) server designed to expose Windows
   - `Microsoft.Win32.Registry` for installed software, startup apps, and registry tools.
   - `System.DirectoryServices.AccountManagement` for user/group management.
 - **Performance**: System queries (like Event Viewer) can be heavy. Always implement limits (e.g., `max_results`) and time-window filtering in tools.
-- **Platform Targeting**: The project targets `net10.0-windows` to access Windows-specific APIs.
+- **Platform Targeting**: The project targets `net11.0`; Windows-specific APIs are compiled in through the `WINDOWS_APIS` build constant on Windows builds.
 
 ## Development Workflow
 - **Build**: `dotnet build src/WinSysMcp`
